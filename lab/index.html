@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Character Rig Lab · Joox Animation Engine Community</title>
+  <meta name="description" content="Local procedural animation workshop for Joox Animation Engine.">
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#transport">Skip to playback</a>
+  <header class="topbar">
+    <div class="brand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38"><path d="M5 5h28v28H5z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 25l6-13 8 10-8-2z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="12" r="2" fill="currentColor"/><circle cx="26" cy="22" r="2" fill="currentColor"/><circle cx="12" cy="25" r="2" fill="currentColor"/></svg><div><span class="brand-title">JOOX</span><span class="brand-sub">Animation Engine</span></div></div>
+    <div class="headtitle">Character Rig Lab <span class="version">0.1.0 ALPHA.4</span></div>
+    <div class="session"><input type="file" id="import-file" accept=".json,application/json" hidden><button id="import" type="button">Open<span class="desktop-long"> project</span></button><button id="export" type="button">Save<span class="desktop-long"> project</span></button></div>
+  </header>
+  <main class="workspace">
+    <aside class="panel library" aria-labelledby="scenes-title">
+      <div class="panel-head"><span class="index">01</span><h2 id="scenes-title">Scene library</h2></div>
+      <button type="button" id="new-scene" class="new-scene" aria-pressed="false">＋ New scene</button>
+      <div id="preset-list" class="preset-list" aria-label="Scene presets"></div>
+      <p class="quiet side-note">Procedural scenes, evaluated locally. No upload or account required.</p>
+    </aside>
+    <section class="panel stage-panel" aria-labelledby="stage-title">
+      <header class="stage-header"><div><span class="eyebrow">02 / STAGE</span><h1 id="stage-title">Character study</h1><p id="stage-description">Preparing the renderer.</p></div><span id="render-mode" class="mode">CPU</span></header>
+      <div id="viewport" class="viewport">
+        <canvas id="stage" width="640" height="360" role="img" aria-label="Preview of the procedural character animation"></canvas>
+        <div class="view-corner" aria-hidden="true"></div>
+        <div class="view-meta" aria-hidden="true"><i></i><span id="view-caption">LIVE PREVIEW</span><span>640 × 360</span></div>
+      </div>
+      <div id="transport" class="transport">
+        <div class="transport-main"><button class="square" id="reset-time" type="button" aria-label="Reset playhead" title="Reset playhead (Home)">|◀</button><button class="play" id="play" type="button" aria-label="Play animation" title="Play or pause (Space)">▶ <span>Play</span></button><label class="visually-hidden" for="timeline">Timeline position in seconds</label><input id="timeline" type="range" min="0" max="6" step=".001" value="0"><output id="time" for="timeline">0.00 / 6.00 s</output></div>
+        <div class="transport-settings"><label>Speed <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label class="check"><input type="checkbox" id="loop" checked>Loop</label><label class="check"><input type="checkbox" id="overlay">Rig overlay</label><span class="keys"><kbd>Space</kbd> Play <kbd>←</kbd><kbd>→</kbd> Step</span></div>
+      </div>
+      <div class="quick-tools" aria-label="Edit and export">
+        <button id="edit-scene" type="button" aria-controls="author">New scene</button>
+        <button id="export-video" type="button" aria-describedby="video-status" disabled>Export WebM</button>
+        <button id="cancel-video" type="button" hidden>Cancel export</button>
+        <progress id="video-progress" aria-label="Video export progress" max="1" value="0" hidden></progress>
+        <span id="video-status" class="quiet" role="status" aria-live="polite">Local video · no audio</span>
+      </div>
+      <div class="signals"><div><span>ACTORS</span><strong id="actor-count">—</strong></div><div><span>PROPS</span><strong id="prop-count">—</strong></div><div><span>PLAN EVENTS</span><strong id="event-count">—</strong></div><div><span>FRAME COST</span><strong id="frame-cost">—</strong></div></div>
+    </section>
+    <aside class="panel inspector" aria-labelledby="inspect-title">
+      <div class="panel-head"><span class="index">03</span><h2 id="inspect-title">Inspector</h2></div>
+      <section class="controls" aria-labelledby="camera-title"><h3 id="camera-title">Stage setup</h3><div class="selectgrid">
+        <label>Camera<select id="camera"><option value="director">Scene camera</option><option value="wide">Full stage</option><option value="actor">Actor close-up</option><option value="prop">Prop detail</option></select></label>
+        <label>Light<select id="light"><option value="default">Scene light</option><option value="soft">Soft key</option><option value="edge">Edge light</option><option value="top">Overhead</option></select></label>
+        <label class="full">Preferred renderer<select id="renderer" aria-describedby="renderer-detail"><option value="cpu">CPU · local fallback</option><option value="gpu">GPU · experimental</option></select></label>
+        <p class="renderer-detail full" id="renderer-detail">CPU rendering uses no dependencies.</p>
+      </div></section>
+      <section class="controls" aria-labelledby="rig-title"><h3 id="rig-title">Character anatomy</h3><label class="field">Actor<select id="actor"></select></label><div id="anatomy-controls"></div><button type="button" class="textbtn" id="reset-anatomy">Reset anatomy</button></section>
+      <section class="controls" aria-labelledby="prop-title"><h3 id="prop-title">Prop placement</h3><label class="field">Object<select id="prop"></select></label><div id="prop-controls"></div><button type="button" class="textbtn" id="reset-prop">Reset placement</button></section>
+      <p class="quiet side-note">Anatomy and prop edits recompile the action. If the new pose is not feasible, the last valid plan stays on stage.</p>
+    </aside>
+    <section class="panel events" aria-labelledby="events-title"><div class="panel-head"><span class="index">04</span><h2 id="events-title">Plan events</h2><span class="quiet event-hint">Select a timestamp to seek</span></div><div id="event-list" class="event-list"></div></section>
+    <section class="panel author-panel" id="author" aria-labelledby="author-title" hidden>
+      <div class="panel-head author-head"><span class="index">05</span><h2 id="author-title" tabindex="-1">Scene editor</h2><div class="author-head-buttons"><button type="button" id="author-undo" disabled>Undo</button><button type="button" id="author-redo" disabled>Redo</button><button type="button" id="author-clear">Start blank</button></div></div>
+      <form id="author-name-form" class="author-name-form"><label for="author-name">Scene name</label><input id="author-name" type="text" maxlength="48" required><button type="submit">Rename</button></form>
+      <div class="author-body">
+        <div class="author-sidebar"><nav class="author-tabs" id="author-tabs" aria-label="Edit scene elements"></nav><ul class="author-list" id="author-list" aria-label="Scene elements"></ul><div class="author-controls"><button type="button" id="author-add" class="author-accent">Add actor</button><button type="button" id="author-import-character">Import character</button><button type="button" id="author-export-character">Export character</button><a id="author-character-example" href="./example-character.json" download>Example JSON</a><input id="author-character-file" type="file" accept="application/json,.json" hidden></div></div>
+        <div class="author-work" id="author-form" aria-label="Element properties"></div>
+      </div>
+      <section class="author-timeline" aria-labelledby="author-timeline-title"><h3 id="author-timeline-title">Compiled action timeline</h3><div id="author-track"></div></section>
+      <p class="author-status quiet" id="author-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+  </main>
+  <footer><span>JOOX / Local rig workspace</span><span id="status" role="status" aria-live="polite" aria-atomic="true">Preparing the lab…</span></footer>
+  <noscript>This lab needs JavaScript to compile and render procedural scenes.</noscript>
+</body>
+</html>

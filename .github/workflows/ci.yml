@@ -1,0 +1,45 @@
+name: Community checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Validate source and inventory
+        run: |
+          node scripts/verify-community.mjs
+          npm run build
+          git diff --exit-code -- engine/PROVENANCE.json engine/MANIFEST.sha256
+      - name: Run regression tests
+        run: npm test
+      - name: Pack and verify the exact npm allowlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          trap 'rm -rf "$d"' EXIT
+          npm pack --offline --ignore-scripts --json --pack-destination "$d" > "$d/pack.json"
+          node scripts/verify-community.mjs "$d/pack.json"
+          mkdir "$d/consumer"
+          cd "$d/consumer"
+          printf '{"name":"community-consumer","version":"0.0.0","private":true,"type":"module"}\n' > package.json
+          npm install --offline --ignore-scripts --omit=peer "$d"/*.tgz
+          test ! -d node_modules/three
+          ./node_modules/.bin/joox-animation-engine --help
+          node --input-type=module -e 'import {DEMO_PRESETS} from "joox-animation-engine/demos"; import {compilar, crearPintor} from "joox-animation-engine"; const p=DEMO_PRESETS[0].create(); const f=crearPintor(compilar(p.scene),{W:120,H:96,ss:1}).pintar(1); if(f.rgba.length!==46080||!f.rgba.some(x=>x>0))throw Error("CPU render failed");'
+

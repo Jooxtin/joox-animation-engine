@@ -1,0 +1,142 @@
+{
+  "name": "joox-animation-engine",
+  "version": "0.1.0-alpha.4",
+  "description": "Joox Animation Engine Community: local procedural 2D/2.5D animation and Character Rig Lab.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "index.mjs",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    },
+    "./gpu": "./engine/nucleo/escena-gpu.mjs",
+    "./adapters": "./adapters.mjs",
+    "./demos": "./demos/index.mjs",
+    "./english": {
+      "types": "./english.d.ts",
+      "import": "./english.mjs"
+    }
+  },
+  "files": [
+    "AUTHORS.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "LICENSES/Apache-2.0.txt",
+    "NOTICE.md",
+    "README.md",
+    "SECURITY.md",
+    "adapters.mjs",
+    "comun/camera.mjs",
+    "comun/look-cinematico.mjs",
+    "demos/README.md",
+    "demos/index.mjs",
+    "docs/API.md",
+    "docs/AUTHORSHIP.md",
+    "docs/GPU.md",
+    "docs/INSTALL.md",
+    "engine/MANIFEST.sha256",
+    "engine/PROVENANCE.json",
+    "engine/adaptadores/cabeza.mjs",
+    "engine/adaptadores/capas-svg.mjs",
+    "engine/adaptadores/cuerpos.mjs",
+    "engine/adaptadores/generador.mjs",
+    "engine/adaptadores/laboratorio.mjs",
+    "engine/adaptadores/modelo-web.mjs",
+    "engine/adaptadores/modelo.mjs",
+    "engine/adaptadores/modulos.mjs",
+    "engine/adaptadores/textura-web.mjs",
+    "engine/composicion.mjs",
+    "engine/decorado.mjs",
+    "engine/diagnostico.mjs",
+    "engine/nucleo/actuacion.mjs",
+    "engine/nucleo/arte.mjs",
+    "engine/nucleo/auditoria.mjs",
+    "engine/nucleo/boca.mjs",
+    "engine/nucleo/cabello.mjs",
+    "engine/nucleo/cabeza3d.mjs",
+    "engine/nucleo/choques.mjs",
+    "engine/nucleo/contrato.mjs",
+    "engine/nucleo/cuerpo.mjs",
+    "engine/nucleo/dialogo.mjs",
+    "engine/nucleo/escena-gpu.mjs",
+    "engine/nucleo/escena.mjs",
+    "engine/nucleo/gestos.mjs",
+    "engine/nucleo/guion.mjs",
+    "engine/nucleo/habla.mjs",
+    "engine/nucleo/mano.mjs",
+    "engine/nucleo/objetos.mjs",
+    "engine/nucleo/ojos.mjs",
+    "engine/nucleo/perfil-movimiento.mjs",
+    "engine/nucleo/piel.mjs",
+    "engine/nucleo/pistas.mjs",
+    "engine/nucleo/plan.mjs",
+    "engine/nucleo/raster.mjs",
+    "engine/nucleo/rostro-forma.mjs",
+    "engine/nucleo/rostro-pintor.mjs",
+    "engine/nucleo/rostro.mjs",
+    "engine/nucleo/rutas.mjs",
+    "engine/nucleo/tronco.mjs",
+    "engine/nucleo/validacion-escena.mjs",
+    "engine/nucleo/vec.mjs",
+    "english.d.ts",
+    "english.mjs",
+    "index.d.ts",
+    "index.mjs",
+    "lab/README.md",
+    "lab/character-model.mjs",
+    "lab/example-character.json",
+    "lab/index.html",
+    "lab/lab.css",
+    "lab/lab.mjs",
+    "lab/scene-editor.mjs",
+    "lab/scene-model.mjs",
+    "lab/webm-export.mjs",
+    "scripts/serve-lab.mjs"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs demos/*.test.mjs typed-tests/*.test.mjs lab/*.test.mjs",
+    "lab": "node scripts/serve-lab.mjs",
+    "prepack": "node scripts/verify-community.mjs",
+    "verify:community": "node scripts/verify-community.mjs"
+  },
+  "peerDependencies": {
+    "three": "~0.180.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "animation",
+    "procedural-animation",
+    "character-animation",
+    "2d-animation",
+    "2.5d",
+    "rigging",
+    "inverse-kinematics",
+    "webm"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  },
+  "types": "./index.d.ts",
+  "author": "Jooxtin",
+  "bin": {
+    "joox-animation-engine": "scripts/serve-lab.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jooxtin/joox-animation-engine.git"
+  },
+  "homepage": "https://github.com/Jooxtin/joox-animation-engine#readme",
+  "bugs": {
+    "url": "https://github.com/Jooxtin/joox-animation-engine/issues"
+  }
+}

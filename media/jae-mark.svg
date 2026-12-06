@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="120" viewBox="0 0 176 120" role="img" aria-labelledby="title">
+ <title id="title">JAE Community rig mark</title>
+ <rect x="30" y="2" width="116" height="116" rx="25" fill="#111824" stroke="#344454" stroke-width="2"/>
+ <path d="M58 82l28-44 31 43M58 82l58-1" stroke="#82f1c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <circle cx="58" cy="82" r="7" fill="#111824" stroke="#82f1c7" stroke-width="4"/>
+ <circle cx="86" cy="38" r="7" fill="#111824" stroke="#82f1c7" stroke-width="4"/>
+ <circle cx="117" cy="81" r="7" fill="#111824" stroke="#c4a9ff" stroke-width="4"/>
+</svg>

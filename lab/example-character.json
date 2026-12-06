@@ -1,0 +1,28 @@
+{
+  "format": "jae-lab-character",
+  "version": 1,
+  "character": {
+    "name": "Copper Scout",
+    "height": 1.72,
+    "legs": 0.43,
+    "arms": 0.35,
+    "shirt": "#ca8054",
+    "skin": "#b38266",
+    "pants": "#384564",
+    "rig": {
+      "head": 0.235,
+      "neck": 0.026,
+      "hand": 0.089,
+      "anatomy": {
+        "pelvis": 1.06,
+        "torax": 1.12,
+        "brazos": 1.05,
+        "muslos": 1.03,
+        "deltoides": 1.2,
+        "caidaHombros": -0.08,
+        "musculo": 0.3,
+        "talle": 0.16
+      }
+    }
+  }
+}
